@@ -18,8 +18,13 @@ describe('validators', () => {
   });
 
   it('valida fechas futuras', () => {
-    const ayer = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    const manana = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    const formatLocalDate = (date) => [
+      String(date.getFullYear()),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      String(date.getDate()).padStart(2, '0'),
+    ].join('-');
+    const ayer = formatLocalDate(new Date(Date.now() - 86400000));
+    const manana = formatLocalDate(new Date(Date.now() + 86400000));
 
     expect(isFutureDate(ayer)).toBe(false);
     expect(isFutureDate(manana)).toBe(true);

@@ -14,8 +14,9 @@ import { reservasService }   from './reservasService';
 import { usuariosService }   from './usuariosService';
 import { weatherService }    from './weatherService';
 import { formatFecha, formatColones, formatHora, formatRangoHoras } from '@/utils/format';
+import { getEnv } from '@/Utils/env';
 
-const AI_ENDPOINT = import.meta.env?.VITE_AI_ENDPOINT ?? '';
+const AI_ENDPOINT = getEnv('VITE_AI_ENDPOINT');
 
 /* ═══════════════════════════════════════════════════════════════════════════ */
 /*                       UTILIDADES DE LENGUAJE NATURAL                      */

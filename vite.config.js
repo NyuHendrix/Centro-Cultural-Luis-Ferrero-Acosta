@@ -1,9 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
+import { loadEnv } from 'vite';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  return {
   plugins: [react()],
+  define: {
+    __APP_ENV__: JSON.stringify(env),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -41,4 +47,5 @@ export default defineConfig({
   },
   server: { port: 5173, open: true },
   build: { outDir: 'dist', sourcemap: true },
+  };
 });

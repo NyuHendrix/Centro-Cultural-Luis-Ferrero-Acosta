@@ -1,16 +1,27 @@
-# React + Vite
+# Centro Cultural de Orotina
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicacion React creada con Vite para consultar espacios, eventos, noticias y gestionar reservas.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20.19 o superior
+- npm 10 o superior
 
-## React Compiler
+## Configuracion inicial
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```powershell
+npm ci
+Copy-Item .env.example .env
+npm start
+```
 
-## Expanding the ESLint configuration
+La aplicacion estará disponible en `http://localhost:5173` y la API local JSON Server en `http://localhost:4000`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Comandos
+
+- `npm start`: inicia la API local y Vite.
+- `npm run dev`: inicia solo la aplicacion web.
+- `npm run server`: inicia solo JSON Server.
+- `npm run build`: genera la version de produccion en `dist`.
+- `npm test`: ejecuta las pruebas con Jest.
+- `npm run lint`: ejecuta ESLint.

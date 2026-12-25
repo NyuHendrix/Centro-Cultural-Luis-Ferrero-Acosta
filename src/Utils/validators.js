@@ -10,9 +10,15 @@ export const isStrongEnough = (v) => String(v ?? '').length >= 6;
 
 export const isFutureDate = (v) => {
   if (!v) return false;
+  const fecha = String(v).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return false;
   const hoy = new Date();
-  hoy.setHours(0, 0, 0, 0);
-  return new Date(`${v}T00:00:00`) >= hoy;
+  const hoyIso = [
+    String(hoy.getFullYear()),
+    String(hoy.getMonth() + 1).padStart(2, '0'),
+    String(hoy.getDate()).padStart(2, '0'),
+  ].join('-');
+  return fecha >= hoyIso;
 };
 
 export const horaValida = (v) => /^([01]\d|2[0-3]):([0-5]\d)$/.test(String(v));
