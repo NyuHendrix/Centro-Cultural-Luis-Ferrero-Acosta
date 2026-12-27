@@ -6,6 +6,17 @@ import Modal from '@/Components/UI/Modal';
 import { Skeleton } from '@/Components/UI/Skeleton';
 import EmptyState from '@/Components/UI/EmptyState';
 
+const FALLBACK_IMAGES = ['/rielDeOrotina.jpeg', '/Orotina_Pavilion._Costa_Rica.jpeg', '/orotina.jpeg', '/imgCarga138.jpeg'];
+
+function resolveImage(image, index = 0) {
+  const value = typeof image === 'string' ? image.trim() : '';
+  if (value) {
+    if (/^(https?:|data:image\/)/i.test(value)) return value;
+    return `/${value.replace(/^\/+/, '')}`;
+  }
+  return FALLBACK_IMAGES[index % FALLBACK_IMAGES.length];
+}
+
 export default function Galeria() {
   const { data, loading } = useFetch(() => contenidoService.bySeccion('galeria_ferrocarril'), []);
   const [seleccionado, setSeleccionado] = useState(null);
@@ -39,9 +50,16 @@ export default function Galeria() {
                 onClick={() => setSeleccionado(pieza)}
                 className="group w-full overflow-hidden rounded-2xl border border-ink-200 text-left transition hover:shadow-soft dark:border-ink-700"
               >
-                <span className="flex h-56 items-center justify-center bg-gradient-to-br from-ink-200 to-ink-300 dark:from-ink-700 dark:to-ink-800">
-                  <span className="font-display text-sm font-semibold text-ink-500 dark:text-ink-300">Archivo CACO</span>
-                </span>
+                <img
+                  src={resolveImage(pieza.imagen, pieza.id ?? 0)}
+                  alt={pieza.titulo || 'Imagen del archivo hist?rico'}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = FALLBACK_IMAGES[(Number(pieza.id) || 0) % FALLBACK_IMAGES.length];
+                  }}
+                  className="h-56 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                />
                 <span className="block p-4">
                   <span className="block font-display text-base font-semibold text-ink-900 dark:text-ink-50">{pieza.titulo}</span>
                   <span className="mt-1 block text-sm text-ink-500 dark:text-ink-400">{pieza.cuerpo}</span>
@@ -53,9 +71,17 @@ export default function Galeria() {
       )}
 
       <Modal open={Boolean(seleccionado)} onClose={() => setSeleccionado(null)} title={seleccionado?.titulo} size="lg">
-        <div className="flex h-72 items-center justify-center rounded-xl bg-ink-100 dark:bg-ink-700">
-          <span className="font-display text-sm text-ink-500 dark:text-ink-300">Imagen del archivo histórico</span>
-        </div>
+        {seleccionado && (
+          <img
+            src={resolveImage(seleccionado.imagen, seleccionado.id ?? 0)}
+            alt={seleccionado.titulo || 'Imagen del archivo hist?rico'}
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = FALLBACK_IMAGES[(Number(seleccionado.id) || 0) % FALLBACK_IMAGES.length];
+            }}
+            className="max-h-[70vh] w-full rounded-xl object-contain"
+          />
+        )}
         <p className="mt-4 text-sm leading-relaxed text-ink-700 dark:text-ink-200">{seleccionado?.cuerpo}</p>
       </Modal>
     </div>
