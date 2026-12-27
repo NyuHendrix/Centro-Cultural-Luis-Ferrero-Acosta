@@ -1,27 +1,25 @@
-# Centro Cultural de Orotina
+﻿# Centro Cultural de Orotina
 
-Aplicacion React creada con Vite para consultar espacios, eventos, noticias y gestionar reservas.
+El proyecto está organizado en dos carpetas:
 
-## Requisitos
+- `Frontend/`: aplicación React con Vite.
+- `Backend/`: espacio preparado para implementar la API y la conexión con PostgreSQL.
 
-- Node.js 20.19 o superior
-- npm 10 o superior
+## Frontend
 
-## Configuracion inicial
+Requisitos: Node.js 20.19 o superior y npm 10 o superior.
 
-```powershell
-npm ci
-Copy-Item .env.example .env
-npm start
-```
+Desde `Frontend/`, instala las dependencias manualmente cuando quieras preparar el entorno, copia `.env.example` como `.env` y ejecuta `npm run dev`.
 
-La aplicacion estará disponible en `http://localhost:5173` y la API local JSON Server en `http://localhost:4000`.
+La aplicación espera una API en `http://localhost:3000` (`VITE_API_URL`). Actualmente el backend aún no está implementado, por lo que las funciones que requieren datos de la API no estarán disponibles hasta conectarlo.
 
-## Comandos
+Comandos disponibles desde `Frontend/`:
 
-- `npm start`: inicia la API local y Vite.
-- `npm run dev`: inicia solo la aplicacion web.
-- `npm run server`: inicia solo JSON Server.
-- `npm run build`: genera la version de produccion en `dist`.
+- `npm run dev`: inicia Vite.
+- `npm run build`: genera la versión de producción en `dist/`.
 - `npm test`: ejecuta las pruebas con Jest.
 - `npm run lint`: ejecuta ESLint.
+
+## Backend y PostgreSQL
+
+Consulta `Backend/README.md` y `Backend/.env.example` para la configuración inicial. No se instaló ningún paquete ni se generó una base de datos.

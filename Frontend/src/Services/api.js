@@ -1,6 +1,6 @@
-import { getEnv } from '@/Utils/env';
+﻿import { getEnv } from '@/Utils/env';
 
-const BASE_URL = getEnv('VITE_API_URL', 'http://localhost:4000');
+const BASE_URL = getEnv('VITE_API_URL', 'http://localhost:3000');
 
 export class ApiError extends Error {
   constructor(message, status, payload) {

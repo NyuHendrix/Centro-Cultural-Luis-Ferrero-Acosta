@@ -1,9 +1,9 @@
-// src/services/aiService.js
-// ─────────────────────────────────────────────────────────────────────────────
-// Asistente Cultural · Motor local + base de conocimiento Q&A
-// Fuente de verdad: db.json (JSON Server)
+﻿// src/services/aiService.js
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Asistente Cultural Â· Motor local + base de conocimiento Q&A
+// Fuente de datos: API del backend
 // API externa: Open-Meteo (weatherService)
-// ─────────────────────────────────────────────────────────────────────────────
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 import { eventosService }    from './eventosService';
 import { espaciosService }   from './espaciosService';
@@ -18,15 +18,15 @@ import { getEnv } from '@/Utils/env';
 
 const AI_ENDPOINT = getEnv('VITE_AI_ENDPOINT');
 
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 /*                       UTILIDADES DE LENGUAJE NATURAL                      */
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const STOPWORDS = new Set([
   'de','la','el','los','las','un','una','y','o','que','en','para','con','por','del','al','es','son','como',
-  'más','muy','me','mi','te','tu','se','su','hay','quiero','busco','necesito','dónde','donde','cuándo',
-  'cuando','cuál','cual','qué','que','algo','sobre','puedo','podría','sabes','dime','decir','hola','favor',
-  'porque','porqué','tengo','tiene','hacer','hago','esta','este','esto','esa','ese','eso','cómo','como',
+  'mÃ¡s','muy','me','mi','te','tu','se','su','hay','quiero','busco','necesito','dÃ³nde','donde','cuÃ¡ndo',
+  'cuando','cuÃ¡l','cual','quÃ©','que','algo','sobre','puedo','podrÃ­a','sabes','dime','decir','hola','favor',
+  'porque','porquÃ©','tengo','tiene','hacer','hago','esta','este','esto','esa','ese','eso','cÃ³mo','como',
 ]);
 
 export const normalizar = (t) =>
@@ -43,9 +43,9 @@ const tokenize = (t) =>
     .split(' ')
     .filter((x) => x.length > 2 && !STOPWORDS.has(x));
 
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 /*                        RESUMEN EXTRACTIVO (IA LOCAL)                       */
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const dividirOraciones = (t) =>
   String(t ?? '')
@@ -74,9 +74,9 @@ export const resumirTexto = (texto, maxOraciones = 2) => {
     .join(' ');
 };
 
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 /*                                   HELPERS                                  */
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const hoy = () => new Date().toISOString().slice(0, 10);
 const enDias = (n) => {
@@ -90,7 +90,7 @@ const finDeMes = () => {
 };
 const finDeSemana = () => {
   const d = new Date();
-  const diff = (6 - d.getDay() + 7) % 7 || 7; // próximo sábado
+  const diff = (6 - d.getDay() + 7) % 7 || 7; // prÃ³ximo sÃ¡bado
   return enDias(diff);
 };
 
@@ -100,7 +100,7 @@ const itemEvento = (e) => ({
   tipo: 'evento',
   id: e.id,
   titulo: e.titulo,
-  meta: `${formatFecha(e.fecha, "d 'de' MMM")} · ${formatHora(e.horaInicio)} · ${e.categoria}`,
+  meta: `${formatFecha(e.fecha, "d 'de' MMM")} Â· ${formatHora(e.horaInicio)} Â· ${e.categoria}`,
   ruta: '/calendario',
 });
 
@@ -108,7 +108,7 @@ const itemEspacio = (e) => ({
   tipo: 'espacio',
   id: e.id,
   titulo: e.nombre,
-  meta: `${String(e.tipo).replace('_', ' ')} · ${e.capacidad} pers. · ${formatColones(e.precioHora)}/h`,
+  meta: `${String(e.tipo).replace('_', ' ')} Â· ${e.capacidad} pers. Â· ${formatColones(e.precioHora)}/h`,
   ruta: `/espacios/${e.id}`,
 });
 
@@ -122,7 +122,7 @@ const itemNoticia = (n) => ({
 
 const itemRuta = (titulo, meta, ruta) => ({ tipo: 'ruta', titulo, meta, ruta });
 
-/** ¿El mensaje contiene alguno de los tags? Útil para filtros por categoría */
+/** Â¿El mensaje contiene alguno de los tags? Ãštil para filtros por categorÃ­a */
 const contieneCategoria = (normalized, lista) =>
   lista.find((c) => normalized.includes(normalizar(c)));
 
@@ -141,25 +141,25 @@ const mejorCoincidencia = (lista, tokens, campos) => {
   return mejorScore >= 4 ? mejor : null;
 };
 
-/* ═══════════════════════════════════════════════════════════════════════════ */
-/*                    BASE DE CONOCIMIENTO — INTENTS Q&A                      */
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/*                    BASE DE CONOCIMIENTO â€” INTENTS Q&A                      */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 /*                                                                            */
 /*  Estructura:                                                               */
-/*    id       → identificador único (namespace.accion)                       */
-/*    tags[]   → palabras gatillo (match por inclusión + tokens)              */
-/*    regex?   → bonus de match exacto                                        */
-/*    resolve  → async (ctx) => { texto, items }                              */
+/*    id       â†’ identificador Ãºnico (namespace.accion)                       */
+/*    tags[]   â†’ palabras gatillo (match por inclusiÃ³n + tokens)              */
+/*    regex?   â†’ bonus de match exacto                                        */
+/*    resolve  â†’ async (ctx) => { texto, items }                              */
 /*                                                                            */
-/*  Reglas de diseño:                                                         */
-/*    1. Respuestas ≤ 3 líneas.                                               */
-/*    2. Máximo 4 chips por respuesta.                                        */
-/*    3. Cuando aplique, cita datos exactos de db.json.                       */
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/*  Reglas de diseÃ±o:                                                         */
+/*    1. Respuestas â‰¤ 3 lÃ­neas.                                               */
+/*    2. MÃ¡ximo 4 chips por respuesta.                                        */
+/*    3. Cuando aplique, cita datos exactos disponibles en la API.                       */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const INTENTS = [
 
-  /* ══════════════════════════ 1. EVENTOS ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 1. EVENTOS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'eventos.hoy',
@@ -181,8 +181,8 @@ const INTENTS = [
       const eventos = await eventosService.listPublicados();
       const manana = enDias(1);
       const lista = eventos.filter((e) => e.fecha === manana);
-      if (!lista.length) return r('Mañana no hay actividades programadas.');
-      return r(`Mañana: ${lista.length} actividad(es).`, lista.map(itemEvento));
+      if (!lista.length) return r('MaÃ±ana no hay actividades programadas.');
+      return r(`MaÃ±ana: ${lista.length} actividad(es).`, lista.map(itemEvento));
     },
   },
 
@@ -194,8 +194,8 @@ const INTENTS = [
       const desde = hoy();
       const hasta = enDias(7);
       const rango = eventos.filter((e) => e.fecha >= desde && e.fecha <= hasta);
-      if (!rango.length) return r('No hay eventos programados en los próximos 7 días.');
-      return r(`En los próximos 7 días: ${rango.length} actividad(es).`, rango.slice(0, 4).map(itemEvento));
+      if (!rango.length) return r('No hay eventos programados en los prÃ³ximos 7 dÃ­as.');
+      return r(`En los prÃ³ximos 7 dÃ­as: ${rango.length} actividad(es).`, rango.slice(0, 4).map(itemEvento));
     },
   },
 
@@ -264,11 +264,11 @@ const INTENTS = [
       const gratis = eventos.filter((e) => Number(e.precio) === 0).length;
       const conPrecio = eventos.filter((e) => Number(e.precio) > 0);
       const rango = conPrecio.length
-        ? `${formatColones(Math.min(...conPrecio.map((e) => e.precio)))} – ${formatColones(Math.max(...conPrecio.map((e) => e.precio)))}`
+        ? `${formatColones(Math.min(...conPrecio.map((e) => e.precio)))} â€“ ${formatColones(Math.max(...conPrecio.map((e) => e.precio)))}`
         : 'sin entradas con costo actualmente';
       return r(
         `${gratis} evento(s) gratis. Entradas con costo: ${rango}. Reserva en Boletos.`,
-        [itemRuta('Ir a Boletos', 'Reserva tu entrada en línea', '/boletos')],
+        [itemRuta('Ir a Boletos', 'Reserva tu entrada en lÃ­nea', '/boletos')],
       );
     },
   },
@@ -295,7 +295,7 @@ const INTENTS = [
       const match = mejorCoincidencia(eventos, ctx.tokens, ['titulo', 'descripcion']);
       if (!match) return null;
       return r(
-        `${match.titulo} · ${formatFecha(match.fecha)} a las ${formatHora(match.horaInicio)}. Aforo ${match.aforo}. Entrada ${match.precio > 0 ? formatColones(match.precio) : 'gratuita'}.`,
+        `${match.titulo} Â· ${formatFecha(match.fecha)} a las ${formatHora(match.horaInicio)}. Aforo ${match.aforo}. Entrada ${match.precio > 0 ? formatColones(match.precio) : 'gratuita'}.`,
         [itemEvento(match)],
       );
     },
@@ -306,22 +306,22 @@ const INTENTS = [
     tags: ['evento','eventos','agenda','calendario','funcion','funciones','cartelera','programacion','proximos','que hay'],
     resolve: async () => {
       const eventos = await eventosService.listPublicados();
-      if (!eventos.length) return r('Aún no hay eventos publicados. Vuelve pronto.');
+      if (!eventos.length) return r('AÃºn no hay eventos publicados. Vuelve pronto.');
       return r(
-        `Estos son los próximos eventos (${eventos.length} en total):`,
+        `Estos son los prÃ³ximos eventos (${eventos.length} en total):`,
         eventos.slice(0, 5).map(itemEvento),
       );
     },
   },
 
-  /* ══════════════════════════ 2. ESPACIOS ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 2. ESPACIOS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'espacios.accesibles',
     tags: ['accesible', 'accesibles', 'discapacidad', 'silla de ruedas', 'movilidad reducida', 'rampa', 'ascensor'],
     resolve: async () => {
       const espacios = await espaciosService.list({ accesible: true });
-      if (!espacios.length) return r('Ningún espacio está marcado como accesible actualmente.');
+      if (!espacios.length) return r('NingÃºn espacio estÃ¡ marcado como accesible actualmente.');
       return r(`${espacios.length} espacio(s) accesibles:`, espacios.map(itemEspacio));
     },
   },
@@ -336,7 +336,7 @@ const INTENTS = [
       if (mencionado) return r(`"${mencionado.nombre}" cuesta ${formatColones(mencionado.precioHora)} por hora.`);
       const min = Math.min(...espacios.map((e) => e.precioHora));
       const max = Math.max(...espacios.map((e) => e.precioHora));
-      return r(`Tarifas por hora entre ${formatColones(min)} y ${formatColones(max)}, según el espacio.`);
+      return r(`Tarifas por hora entre ${formatColones(min)} y ${formatColones(max)}, segÃºn el espacio.`);
     },
   },
 
@@ -350,7 +350,7 @@ const INTENTS = [
       const mayor = [...espacios].sort((a, b) => b.capacidad - a.capacidad)[0];
       const menor = [...espacios].sort((a, b) => a.capacidad - b.capacidad)[0];
       return r(
-        `El más amplio es "${mayor.nombre}" (${mayor.capacidad} pers.) y el más íntimo "${menor.nombre}" (${menor.capacidad} pers.).`,
+        `El mÃ¡s amplio es "${mayor.nombre}" (${mayor.capacidad} pers.) y el mÃ¡s Ã­ntimo "${menor.nombre}" (${menor.capacidad} pers.).`,
         [itemEspacio(mayor), itemEspacio(menor)],
       );
     },
@@ -364,7 +364,7 @@ const INTENTS = [
       const match = mejorCoincidencia(espacios, ctx.tokens, ['nombre', 'tipo', 'descripcion', 'ubicacion']);
       if (!match) return null;
       return r(
-        `${match.nombre} · ${match.capacidad} personas · ${formatColones(match.precioHora)}/h. ${match.descripcion}`,
+        `${match.nombre} Â· ${match.capacidad} personas Â· ${formatColones(match.precioHora)}/h. ${match.descripcion}`,
         [itemEspacio(match)],
       );
     },
@@ -403,7 +403,7 @@ const INTENTS = [
     },
   },
 
-  /* ══════════════════════════ 3. RESERVAS ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 3. RESERVAS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'reservas.como',
@@ -428,7 +428,7 @@ const INTENTS = [
   {
     id: 'reservas.tiempo',
     tags: ['cuanto tarda', 'demora', 'tiempo de respuesta', 'cuando responden', 'cuando aprueban', 'cuanto tiempo'],
-    resolve: async () => r('Las solicitudes de reserva se responden en un máximo de 48 horas hábiles.'),
+    resolve: async () => r('Las solicitudes de reserva se responden en un mÃ¡ximo de 48 horas hÃ¡biles.'),
   },
 
   {
@@ -436,7 +436,7 @@ const INTENTS = [
     tags: ['requisitos', 'necesito', 'documentos', 'que piden', 'condiciones para reservar', 'que se necesita'],
     resolve: async () =>
       r(
-        'Necesitas: cuenta activa, fecha con al menos 24 h de anticipación y motivo detallado. El pago se hace en recepción al aprobarse.',
+        'Necesitas: cuenta activa, fecha con al menos 24 h de anticipaciÃ³n y motivo detallado. El pago se hace en recepciÃ³n al aprobarse.',
       ),
   },
 
@@ -455,7 +455,7 @@ const INTENTS = [
     tags: ['disponible', 'disponibilidad', 'libre', 'ocupado', 'hay espacio', 'esta libre'],
     resolve: async () =>
       r(
-        'Cada ficha de espacio muestra la ocupación del día. También puedes consultar en Reservas al elegir fecha y hora.',
+        'Cada ficha de espacio muestra la ocupaciÃ³n del dÃ­a. TambiÃ©n puedes consultar en Reservas al elegir fecha y hora.',
         [itemRuta('Ver espacios', 'Selecciona un espacio y revisa su disponibilidad', '/espacios')],
       ),
   },
@@ -469,15 +469,15 @@ const INTENTS = [
       ),
   },
 
-  /* ══════════════════════════ 4. BOLETOS ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 4. BOLETOS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'boletos.como',
     tags: ['boleto','boletos','entrada','entradas','reservar boleto','comprar entrada','ticket','tickets','como comprar'],
     resolve: async () =>
       r(
-        'Entra a Boletos, elige el evento y presiona "Reservar boleto". El pago se realiza en recepción.',
-        [itemRuta('Ir a Boletos', 'Reserva tu entrada en línea', '/boletos')],
+        'Entra a Boletos, elige el evento y presiona "Reservar boleto". El pago se realiza en recepciÃ³n.',
+        [itemRuta('Ir a Boletos', 'Reserva tu entrada en lÃ­nea', '/boletos')],
       ),
   },
 
@@ -497,7 +497,7 @@ const INTENTS = [
     tags: ['mis boletos', 'mis entradas', 'boleto comprado', 'ya compre', 'mis tickets'],
     resolve: async () =>
       r(
-        'Puedes revisar tus boletos activos en la sección Mis reservas.',
+        'Puedes revisar tus boletos activos en la secciÃ³n Mis reservas.',
         [itemRuta('Ver mis boletos', 'Entradas reservadas o pagadas', '/mis-reservas')],
       ),
   },
@@ -505,17 +505,17 @@ const INTENTS = [
   {
     id: 'boletos.codigo',
     tags: ['codigo de boleto', 'numero de boleto', 'identificador', 'referencia del boleto'],
-    resolve: async () => r('Cada boleto tiene un código único tipo ORO-XXX-XXXXX que verás en tu confirmación y en Mis reservas.'),
+    resolve: async () => r('Cada boleto tiene un cÃ³digo Ãºnico tipo ORO-XXX-XXXXX que verÃ¡s en tu confirmaciÃ³n y en Mis reservas.'),
   },
 
   {
     id: 'boletos.devolucion',
     tags: ['devolucion', 'reembolso', 'devolver boleto', 'reintegrar', 'reembolsar'],
     resolve: async () =>
-      r('Las devoluciones se gestionan en recepción con al menos 72 h de anticipación, presentando el código del boleto.'),
+      r('Las devoluciones se gestionan en recepciÃ³n con al menos 72 h de anticipaciÃ³n, presentando el cÃ³digo del boleto.'),
   },
 
-  /* ══════════════════════════ 5. CUENTA ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 5. CUENTA â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'cuenta.roles',
@@ -528,7 +528,7 @@ const INTENTS = [
     id: 'cuenta.password',
     tags: ['olvide contrasena', 'recuperar contrasena', 'resetear', 'cambiar contrasena', 'contrasena olvidada', 'no puedo entrar'],
     resolve: async () =>
-      r('Escríbenos a info@caco.orotina.cr desde tu correo registrado y restablecemos tu contraseña en 24 h.'),
+      r('EscrÃ­benos a info@caco.orotina.cr desde tu correo registrado y restablecemos tu contraseÃ±a en 24 h.'),
   },
 
   {
@@ -536,7 +536,7 @@ const INTENTS = [
     tags: ['registrar', 'registrarme', 'crear cuenta', 'registro', 'nueva cuenta', 'inscribirme', 'abrir cuenta'],
     resolve: async () =>
       r(
-        'Puedes crear tu cuenta en la sección Registro con nombre, correo y contraseña (mín. 6 caracteres).',
+        'Puedes crear tu cuenta en la secciÃ³n Registro con nombre, correo y contraseÃ±a (mÃ­n. 6 caracteres).',
         [itemRuta('Crear cuenta', 'Registro gratuito', '/registro')],
       ),
   },
@@ -546,8 +546,8 @@ const INTENTS = [
     tags: ['iniciar sesion', 'login', 'entrar', 'acceder', 'ingresar', 'mi cuenta', 'iniciar'],
     resolve: async () =>
       r(
-        'Ingresa con tu correo y contraseña desde la sección Ingresar. La sesión se mantiene activa al cerrar el navegador.',
-        [itemRuta('Iniciar sesión', 'Accede a tu cuenta', '/login')],
+        'Ingresa con tu correo y contraseÃ±a desde la secciÃ³n Ingresar. La sesiÃ³n se mantiene activa al cerrar el navegador.',
+        [itemRuta('Iniciar sesiÃ³n', 'Accede a tu cuenta', '/login')],
       ),
   },
 
@@ -558,17 +558,17 @@ const INTENTS = [
       r('Puedes solicitar cambios a tus datos escribiendo a info@caco.orotina.cr desde tu correo registrado.'),
   },
 
-  /* ══════════════════════════ 6. HISTORIA Y CONTENIDO ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 6. HISTORIA Y CONTENIDO â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'historia.ferrocarril',
     tags: ['ferrocarril', 'tren', 'riel', 'rieles', 'estacion', 'tren al pacifico', 'maquina'],
     resolve: async () => {
       const bloques = await contenidoService.bySeccion('galeria_ferrocarril');
-      const base = bloques[0]?.cuerpo ?? 'El Ferrocarril al Pacífico conectó Orotina con Caldera y el Valle Central.';
+      const base = bloques[0]?.cuerpo ?? 'El Ferrocarril al PacÃ­fico conectÃ³ Orotina con Caldera y el Valle Central.';
       return r(
-        `Orotina creció al ritmo del tren. ${resumirTexto(base, 1)}`,
-        [itemRuta('Galería Ferrocarril', 'Archivo fotográfico del tren', '/galeria')],
+        `Orotina creciÃ³ al ritmo del tren. ${resumirTexto(base, 1)}`,
+        [itemRuta('GalerÃ­a Ferrocarril', 'Archivo fotogrÃ¡fico del tren', '/galeria')],
       );
     },
   },
@@ -578,8 +578,8 @@ const INTENTS = [
     tags: ['luis ferrero', 'ferrero acosta', 'escritor', 'nombre del centro', 'quien fue ferrero', 'ferrero'],
     resolve: async () =>
       r(
-        'Luis Ferrero Acosta (1906–1973) fue escritor y educador costarricense. El centro lleva su nombre por su vínculo con Orotina y la cultura del Pacífico.',
-        [itemRuta('Historia de Orotina', 'Contexto del cantón', '/historia')],
+        'Luis Ferrero Acosta (1906â€“1973) fue escritor y educador costarricense. El centro lleva su nombre por su vÃ­nculo con Orotina y la cultura del PacÃ­fico.',
+        [itemRuta('Historia de Orotina', 'Contexto del cantÃ³n', '/historia')],
       ),
   },
 
@@ -588,10 +588,10 @@ const INTENTS = [
     tags: ['historia', 'orotina', 'patrimonio', 'memoria', 'pasado', 'fundacion', 'origen', 'cuando se fundo'],
     resolve: async () => {
       const bloques = await contenidoService.bySeccion('historia');
-      if (!bloques.length) return r('Estamos digitalizando el archivo histórico de Orotina.');
+      if (!bloques.length) return r('Estamos digitalizando el archivo histÃ³rico de Orotina.');
       return r(
         resumirTexto(bloques[0].cuerpo, 2),
-        [itemRuta('Historia de Orotina', 'Línea de tiempo completa', '/historia')],
+        [itemRuta('Historia de Orotina', 'LÃ­nea de tiempo completa', '/historia')],
       );
     },
   },
@@ -601,15 +601,15 @@ const INTENTS = [
     tags: ['galeria', 'fotos antiguas', 'archivo', 'fotografias', 'imagenes historicas'],
     resolve: async () => {
       const bloques = await contenidoService.bySeccion('galeria_ferrocarril');
-      if (!bloques.length) return r('La galería está en curaduría; pronto publicaremos nuevas piezas.');
+      if (!bloques.length) return r('La galerÃ­a estÃ¡ en curadurÃ­a; pronto publicaremos nuevas piezas.');
       return r(
-        `La Galería Ferrocarril reúne ${bloques.length} pieza(s) del archivo histórico.`,
-        [itemRuta('Ver galería', 'Archivo fotográfico del tren', '/galeria')],
+        `La GalerÃ­a Ferrocarril reÃºne ${bloques.length} pieza(s) del archivo histÃ³rico.`,
+        [itemRuta('Ver galerÃ­a', 'Archivo fotogrÃ¡fico del tren', '/galeria')],
       );
     },
   },
 
-  /* ══════════════════════════ 7. NOTICIAS ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 7. NOTICIAS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'noticias.ultimas',
@@ -617,7 +617,7 @@ const INTENTS = [
     resolve: async () => {
       const noticias = await noticiasService.latest(3);
       if (!noticias.length) return r('No hay noticias recientes publicadas.');
-      return r('Últimas noticias:', noticias.map(itemNoticia));
+      return r('Ãšltimas noticias:', noticias.map(itemNoticia));
     },
   },
 
@@ -635,7 +635,7 @@ const INTENTS = [
     },
   },
 
-  /* ══════════════════════════ 8. CLIMA ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 8. CLIMA â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'clima.aire_libre',
@@ -645,7 +645,7 @@ const INTENTS = [
       const { diario } = await weatherService.forecast({ days: 3 });
       const dia = diario[0];
       const eval_ = weatherService.evaluarAireLibre(dia);
-      return r(`${dia.texto}, ${dia.max}°C máx., ${dia.lluvia}% de lluvia. ${eval_.mensaje}`);
+      return r(`${dia.texto}, ${dia.max}Â°C mÃ¡x., ${dia.lluvia}% de lluvia. ${eval_.mensaje}`);
     },
   },
 
@@ -654,17 +654,17 @@ const INTENTS = [
     tags: ['clima', 'temperatura', 'calor', 'frio', 'tiempo de hoy', 'que temperatura hace'],
     resolve: async () => {
       const { actual } = await weatherService.forecast();
-      return r(`Ahora en Orotina: ${actual.texto}, ${actual.temperatura}°C, ${actual.humedad}% humedad.`);
+      return r(`Ahora en Orotina: ${actual.texto}, ${actual.temperatura}Â°C, ${actual.humedad}% humedad.`);
     },
   },
 
-  /* ══════════════════════════ 9. SISTEMA / UI ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 9. SISTEMA / UI â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'sistema.accesibilidad',
     tags: ['accesibilidad del sitio', 'accesible el sitio', 'wcag', 'lector de pantalla', 'braille', 'accesible la web'],
     resolve: async () =>
-      r('La plataforma cumple WCAG 2.1 AA: tema claro/oscuro, tamaño de texto ajustable, HTML semántico con ARIA y estados con ícono+texto.'),
+      r('La plataforma cumple WCAG 2.1 AA: tema claro/oscuro, tamaÃ±o de texto ajustable, HTML semÃ¡ntico con ARIA y estados con Ã­cono+texto.'),
   },
 
   {
@@ -676,16 +676,16 @@ const INTENTS = [
   {
     id: 'sistema.tamano',
     tags: ['tamano de texto', 'letra mas grande', 'agrandar letra', 'zoom', 'tipografia', 'texto pequeno'],
-    resolve: async () => r('Ajusta el tamaño del texto con el control "A" en la barra superior. Hay 4 niveles disponibles.'),
+    resolve: async () => r('Ajusta el tamaÃ±o del texto con el control "A" en la barra superior. Hay 4 niveles disponibles.'),
   },
 
   {
     id: 'sistema.idioma',
     tags: ['idioma', 'language', 'ingles', 'espanol', 'traducir'],
-    resolve: async () => r('La plataforma está disponible únicamente en español.'),
+    resolve: async () => r('La plataforma estÃ¡ disponible Ãºnicamente en espaÃ±ol.'),
   },
 
-  /* ══════════════════════════ 10. INFORMACIÓN GENERAL ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 10. INFORMACIÃ“N GENERAL â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'general.horario',
@@ -698,7 +698,7 @@ const INTENTS = [
     tags: ['ubicacion', 'donde queda', 'donde estan', 'direccion', 'como llegar', 'mapa', 'llegar', 'donde es'],
     resolve: async () =>
       r(
-        'Estamos en el antiguo complejo del Ferrocarril al Pacífico, costado este del Parque de Orotina, Alajuela.',
+        'Estamos en el antiguo complejo del Ferrocarril al PacÃ­fico, costado este del Parque de Orotina, Alajuela.',
         [itemRuta('Ver espacios', 'Mapa y detalles de cada sala', '/espacios')],
       ),
   },
@@ -706,7 +706,7 @@ const INTENTS = [
   {
     id: 'general.contacto',
     tags: ['contacto', 'telefono', 'correo', 'email', 'whatsapp', 'comunicarme', 'escribir', 'llamar'],
-    resolve: async () => r('Tel: +506 2412 0000 · Correo: info@caco.orotina.cr'),
+    resolve: async () => r('Tel: +506 2412 0000 Â· Correo: info@caco.orotina.cr'),
   },
 
   {
@@ -718,64 +718,64 @@ const INTENTS = [
   {
     id: 'general.pago',
     tags: ['pago', 'pagar', 'formas de pago', 'tarjeta', 'efectivo', 'sinpe', 'transferencia', 'como se paga'],
-    resolve: async () => r('Aceptamos efectivo, tarjeta y SINPE Móvil. Los pagos se realizan presencialmente en recepción.'),
+    resolve: async () => r('Aceptamos efectivo, tarjeta y SINPE MÃ³vil. Los pagos se realizan presencialmente en recepciÃ³n.'),
   },
 
   {
     id: 'general.wifi',
     tags: ['wifi', 'internet', 'conexion', 'red inalambrica'],
-    resolve: async () => r('Hay WiFi gratuito "CACO-Visitantes" en todas las áreas comunes del centro.'),
+    resolve: async () => r('Hay WiFi gratuito "CACO-Visitantes" en todas las Ã¡reas comunes del centro.'),
   },
 
   {
     id: 'general.mascotas',
     tags: ['mascota', 'perro', 'gato', 'animal', 'puedo llevar mi perro'],
-    resolve: async () => r('Se permiten mascotas guía y de asistencia. Otras mascotas solo en la Explanada del Ferrocarril.'),
+    resolve: async () => r('Se permiten mascotas guÃ­a y de asistencia. Otras mascotas solo en la Explanada del Ferrocarril.'),
   },
 
   {
     id: 'general.comida',
     tags: ['comida', 'cafeteria', 'restaurante', 'comer', 'bebida', 'refrigerio'],
-    resolve: async () => r('Hay una cafetería interna abierta de martes a domingo, de 10 a. m. a 7 p. m.'),
+    resolve: async () => r('Hay una cafeterÃ­a interna abierta de martes a domingo, de 10 a. m. a 7 p. m.'),
   },
 
   {
     id: 'general.fotografia',
     tags: ['fotografia', 'tomar fotos', 'camara', 'grabar', 'video'],
-    resolve: async () => r('Se permite fotografiar sin flash en exposiciones. Para grabaciones profesionales se requiere autorización escrita.'),
+    resolve: async () => r('Se permite fotografiar sin flash en exposiciones. Para grabaciones profesionales se requiere autorizaciÃ³n escrita.'),
   },
 
-  /* ══════════════════════════ 11. SOCIAL ══════════════════════════ */
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• 11. SOCIAL â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
   {
     id: 'social.saludo',
     tags: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches', 'hey', 'que tal', 'saludos'],
-    resolve: async () => r('¡Hola! Soy el Asistente Cultural. ¿Qué te gustaría saber del Centro?'),
+    resolve: async () => r('Â¡Hola! Soy el Asistente Cultural. Â¿QuÃ© te gustarÃ­a saber del Centro?'),
   },
 
   {
     id: 'social.ayuda',
     tags: ['que puedes hacer', 'ayuda', 'ayudame', 'opciones', 'menu', 'temas', 'en que me puedes ayudar'],
     resolve: async () =>
-      r('Puedo ayudarte con: eventos, espacios, reservas, boletos, cuenta, historia, noticias, clima y accesibilidad. ¿Sobre cuál quieres saber?'),
+      r('Puedo ayudarte con: eventos, espacios, reservas, boletos, cuenta, historia, noticias, clima y accesibilidad. Â¿Sobre cuÃ¡l quieres saber?'),
   },
 
   {
     id: 'social.gracias',
     tags: ['gracias', 'gracias totales', 'muchas gracias', 'te agradezco', 'perfecto', 'excelente'],
-    resolve: async () => r('¡Con gusto! Si necesitas algo más, aquí estoy.'),
+    resolve: async () => r('Â¡Con gusto! Si necesitas algo mÃ¡s, aquÃ­ estoy.'),
   },
 
   {
     id: 'social.despedida',
     tags: ['adios', 'chao', 'hasta luego', 'nos vemos', 'bye'],
-    resolve: async () => r('¡Hasta pronto! Recuerda que puedes consultarme cuando quieras.'),
+    resolve: async () => r('Â¡Hasta pronto! Recuerda que puedes consultarme cuando quieras.'),
   },
 ];
 
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 /*                            MOTOR DE SCORING                                */
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const puntuar = (intent, mensaje, normalized, tokens) => {
   let score = 0;
@@ -789,25 +789,25 @@ const puntuar = (intent, mensaje, normalized, tokens) => {
 
   if (intent.regex?.test(mensaje)) score += 6;
 
-  // Bonus por especificidad: intents con más tags ganan empates
+  // Bonus por especificidad: intents con mÃ¡s tags ganan empates
   score += intent.tags.length * 0.1;
 
   return score;
 };
 
-/* ═══════════════════════════════════════════════════════════════════════════ */
-/*                          SERVICIO PÚBLICO EXPORTADO                        */
-/* ═══════════════════════════════════════════════════════════════════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+/*                          SERVICIO PÃšBLICO EXPORTADO                        */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 export const aiService = {
 
-  /* ── Resumen IA para noticias ─────────────────────────────────────── */
+  /* â”€â”€ Resumen IA para noticias â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   async resumirNoticia(noticia, maxOraciones = 2) {
     if (!noticia) return '';
     return resumirTexto(noticia.contenido || noticia.resumen || '', maxOraciones);
   },
 
-  /* ── Recomendador por afinidad ────────────────────────────────────── */
+  /* â”€â”€ Recomendador por afinidad â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   async recomendar({ usuarioId, categoriasPreferidas = [], limite = 3 } = {}) {
     const eventos = await eventosService.listPublicados();
 
@@ -830,9 +830,9 @@ export const aiService = {
       .slice(0, limite);
   },
 
-  /* ── Chat conversacional ──────────────────────────────────────────── */
+  /* â”€â”€ Chat conversacional â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   async chat(mensaje, { historial = [] } = {}) {
-    if (!mensaje?.trim()) return r('¿En qué puedo ayudarte?');
+    if (!mensaje?.trim()) return r('Â¿En quÃ© puedo ayudarte?');
 
     // 1) Endpoint IA externo (opcional)
     if (AI_ENDPOINT) {
@@ -866,23 +866,26 @@ export const aiService = {
       }
     }
 
-    // 4) Fallback: sugerir los 3 temas más probables por relevancia
+    // 4) Fallback: sugerir los 3 temas mÃ¡s probables por relevancia
     const sugerencias = ranked.slice(0, 3).map(({ intent }) => ({
       tipo: 'ruta',
       titulo: intent.id.split('.').slice(-1)[0].replace(/_/g, ' '),
-      meta: intent.tags.slice(0, 3).join(' · '),
+      meta: intent.tags.slice(0, 3).join(' Â· '),
       ruta: '#',
     }));
 
     return r(
-      'No estoy seguro de haber entendido. Puedo ayudarte con: eventos, espacios, reservas, boletos, cuenta, historia, noticias, clima o accesibilidad. ¿Cuál te interesa?',
+      'No estoy seguro de haber entendido. Puedo ayudarte con: eventos, espacios, reservas, boletos, cuenta, historia, noticias, clima o accesibilidad. Â¿CuÃ¡l te interesa?',
       sugerencias,
     );
   },
 
-  /* ── Utilidad de depuración (opcional) ────────────────────────────── */
+  /* â”€â”€ Utilidad de depuraciÃ³n (opcional) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   _intents: INTENTS,
   _normalizar: normalizar,
 };
 
 export default aiService;
+
+
+
