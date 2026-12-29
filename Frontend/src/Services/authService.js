@@ -1,54 +1,22 @@
 import { api } from './api';
-import { SESSION_KEY, ROLES } from '@/Utils/constants';
-
-const buildToken = (id) => `caco.${btoa(`${id}:${Date.now()}`)}`;
-
-const toSession = (user) => ({
-  id: user.id,
-  nombre: user.nombre,
-  email: user.email,
-  rol: user.rol,
-  avatar: user.avatar ?? null,
-  token: buildToken(user.id),
-  emitidoEn: new Date().toISOString(),
-});
+import { SESSION_KEY } from '@/Utils/constants';
 
 export const authService = {
   async login({ email, password }) {
-    const usuarios = await api.get(`/usuarios?email=${encodeURIComponent(email.trim().toLowerCase())}`);
-    const usuario = usuarios[0];
-
-    if (!usuario || usuario.password !== password) {
-      const error = new Error('Correo o contraseña incorrectos.');
-      error.status = 401;
-      throw error;
-    }
-
-    const session = toSession(usuario);
+    const session = await api.post('/login', {
+      email: email.trim().toLowerCase(),
+      password,
+    });
     localStorage.setItem(SESSION_KEY, JSON.stringify(session));
     return session;
   },
 
   async register({ nombre, email, password }) {
-    const normalized = email.trim().toLowerCase();
-    const existentes = await api.get(`/usuarios?email=${encodeURIComponent(normalized)}`);
-
-    if (existentes.length > 0) {
-      const error = new Error('Ya existe una cuenta con este correo.');
-      error.status = 409;
-      throw error;
-    }
-
-    const creado = await api.post('/usuarios', {
+    const session = await api.post('/register', {
       nombre: nombre.trim(),
-      email: normalized,
+      email: email.trim().toLowerCase(),
       password,
-      rol: ROLES.USUARIO,
-      avatar: null,
-      creadoEn: new Date().toISOString(),
     });
-
-    const session = toSession(creado);
     localStorage.setItem(SESSION_KEY, JSON.stringify(session));
     return session;
   },
