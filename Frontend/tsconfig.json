@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@/Components/common/*": ["./src/Components/Common/*"],
+      "@/Components/ui/*": ["./src/Components/UI/*"],
+      "@/Components/ai/*": ["./src/Components/AI/*"],
+      "@/Components/weather/*": ["./src/Components/Weather/*"],
+      "@/Components/admin/*": ["./src/Components/Admin/*"],
+      "@/Pages/admin/*": ["./src/Pages/Admin/*"],
+      "@/Pages/auth/*": ["./src/Pages/Auth/*"],
+      "@/Pages/public/*": ["./src/Pages/Public/*"],
+      "@/components/*": ["./src/Components/*"],
+      "@/pages/*": ["./src/Pages/*"],
+      "@/services/*": ["./src/Services/*"],
+      "@/utils/*": ["./src/Utils/*"],
+      "@/hooks/*": ["./src/Hooks/*"],
+      "@/context/*": ["./src/Context/*"],
+      "@/layouts/*": ["./src/Layouts/*"],
+      "@/routes/*": ["./src/Routes/*"],
+      "@/*": ["./src/*"]
+    },
+    "types": ["jest", "node"]
+  },
+  "include": ["src"]
+}
